@@ -1,0 +1,12 @@
+{
+  "name": "convert-html-infography",
+  "version": "1.0.0",
+  "description": "Generate a PDF from the Beauty Market Study infographic HTML.",
+  "type": "module",
+  "scripts": {
+    "build:pdf": "node ./scripts/generate-pdf.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "22.10.0"
+  }
+}

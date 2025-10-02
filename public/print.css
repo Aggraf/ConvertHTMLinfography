@@ -1,0 +1,38 @@
+@media print {
+  @page {
+    size: A3 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1f2933;
+    font-size: 11pt;
+  }
+
+  .hero-bg,
+  .card,
+  .kpi-card,
+  .insight,
+  .section-intro {
+    box-shadow: none !important;
+  }
+
+  .card:hover {
+    transform: none !important;
+  }
+
+  canvas {
+    page-break-inside: avoid;
+  }
+
+  section {
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: #C08778 !important;
+  }
+}
