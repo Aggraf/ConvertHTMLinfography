@@ -74,12 +74,29 @@
     margin-bottom: 8mm !important;
   }
 
-  .chart-container,
-  canvas {
+  .chart,
+  figure,
+  img,
+  canvas,
+  svg {
+    max-width: 100% !important;
     height: auto !important;
-    max-height: none !important;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .chart-container {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 10mm;
+  }
+
+  .chart-container .chart,
+  .chart-container canvas,
+  .chart-container figure,
+  .chart-container svg {
+    flex: 1 1 45%;
+    max-width: 45%;
   }
 
   footer {
