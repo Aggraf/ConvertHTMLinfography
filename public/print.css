@@ -1,13 +1,25 @@
 @media print {
   @page {
-    size: A3 portrait;
-    margin: 12mm;
+    size: A4 portrait;
+    margin: 18mm 15mm;
   }
 
+  html,
   body {
     background: #ffffff !important;
     color: #1f2933;
     font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    padding: 0 !important;
+  }
+
+  .container {
+    max-width: none !important;
+    padding: 0 4mm !important;
   }
 
   .hero-bg,
@@ -16,23 +28,63 @@
   .insight,
   .section-intro {
     box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .card:hover {
     transform: none !important;
   }
 
-  canvas {
-    page-break-inside: avoid;
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #C08778 !important;
+    page-break-after: avoid;
+  }
+
+  section:not(:first-of-type) > h2 {
+    break-before: page;
+    page-break-before: always;
   }
 
   section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 16mm !important;
+  }
+
+  p,
+  ul,
+  ol,
+  li,
+  table,
+  .insight,
+  .section-intro {
+    break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  h1,
-  h2,
-  h3 {
-    color: #C08778 !important;
+  .grid {
+    display: block !important;
+  }
+
+  .grid > * {
+    margin-bottom: 8mm !important;
+  }
+
+  .chart-container,
+  canvas {
+    height: auto !important;
+    max-height: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  footer {
+    break-before: page;
+    page-break-before: always;
+    padding-top: 12mm !important;
   }
 }
