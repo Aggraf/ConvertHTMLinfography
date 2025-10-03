@@ -22,6 +22,15 @@
             height: 380px;
             max-height: 480px;
         }
+        .chart {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+        .chart canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
         @media (min-width: 768px) {
             .chart-container {
                 height: 420px;
@@ -125,7 +134,9 @@
                 <h3>Global Beauty Market Revenue &amp; Growth (2022-2030)</h3>
                 <p class="text-gray-600 mb-4">The chart below visualizes the transition from the high-growth peak to a stable, volume-driven expansion. Giants like <strong>L'Oréal</strong> are now publicly shifting their focus from pricing to volume to sustain growth, a clear signal for the entire industry.</p>
                 <div class="chart-container">
-                    <canvas id="marketGrowthChart"></canvas>
+                    <figure class="chart">
+                        <canvas id="marketGrowthChart"></canvas>
+                    </figure>
                 </div>
                 <p class="text-xs text-gray-500 mt-2 text-center"><i>Source: Synthesized from McKinsey &amp; Company, Statista (2025 Reports)</i></p>
                 <div class="insight">
@@ -140,7 +151,9 @@
                 <p class="section-intro">While percentage growth highlights emerging regions, absolute market value tells a different story. Asia-Pacific isn't just a large market; its absolute dollar growth ($44B) between 2025 and 2030 is projected to be nearly as large as the entire 2030 Latin American market. This underscores the dual necessity of defending share in mature markets while seeding growth in new ones.</p>
                 <h3>Regional Market Size (USD Billions)</h3>
                 <div class="chart-container">
-                    <canvas id="marketValueChart"></canvas>
+                    <figure class="chart">
+                        <canvas id="marketValueChart"></canvas>
+                    </figure>
                 </div>
                 <p class="text-xs text-gray-500 mt-2 text-center"><i>Source: Based on projections from Statista and Euromonitor International, 2025</i></p>
                 <div class="insight">
@@ -159,7 +172,9 @@
                     <h3>Annual Growth Rate by Region (YoY)</h3>
                     <p class="text-gray-600 mb-4">The disparity in growth is stark. The Africa-Middle East region is expanding at nearly four times the rate of Western Europe, highlighting where future beauty giants will be forged.</p>
                     <div class="chart-container">
-                        <canvas id="regionalGrowthChart"></canvas>
+                        <figure class="chart">
+                            <canvas id="regionalGrowthChart"></canvas>
+                        </figure>
                     </div>
                     <p class="text-xs text-gray-500 mt-2 text-center"><i>Source: NielsenIQ Global Snapshot, Q4 2024</i></p>
                 </div>
@@ -197,7 +212,9 @@
                     <h3>Core Beauty Market Share Breakdown (2025)</h3>
                     <p class="text-gray-600 mb-4">Skincare remains the undisputed giant, commanding 42% of the market, driven by the "skinimalism" trend and consumer education on active ingredients.</p>
                     <div class="chart-container" style="height: 300px;">
-                        <canvas id="marketShareChart"></canvas>
+                        <figure class="chart">
+                            <canvas id="marketShareChart"></canvas>
+                        </figure>
                     </div>
                     <p class="text-xs text-gray-500 mt-2 text-center"><i>Source: Euromonitor International, 2025 Projections</i></p>
                 </div>
@@ -205,7 +222,9 @@
                     <h3>"Beyond the Core" - High-Growth Frontiers (CAGR)</h3>
                     <p class="text-gray-600 mb-4">These categories represent significant "white space" opportunities, merging beauty with technology, health, and wellness.</p>
                     <div class="chart-container" style="height: 300px;">
-                        <canvas id="beyondCoreGrowthChart"></canvas>
+                        <figure class="chart">
+                            <canvas id="beyondCoreGrowthChart"></canvas>
+                        </figure>
                     </div>
                     <p class="text-xs text-gray-500 mt-2 text-center"><i>Source: Various Industry Reports (2025-2032 Forecasts)</i></p>
                 </div>
@@ -246,7 +265,9 @@
                     <h3>Core Category Projected CAGR (2025-2030)</h3>
                     <p class="text-gray-600 mb-4">Fragrance is set to outpace other core categories as consumers increasingly seek niche scents and build "fragrance wardrobes."</p>
                     <div class="chart-container">
-                        <canvas id="coreCategoryGrowthChart"></canvas>
+                        <figure class="chart">
+                            <canvas id="coreCategoryGrowthChart"></canvas>
+                        </figure>
                     </div>
                     <p class="text-xs text-gray-500 mt-2 text-center"><i>Source: Business of Fashion Insights, 2025</i></p>
                 </div>
@@ -311,7 +332,9 @@
                     <h3>Market Share by Price Segment</h3>
                     <p class="text-gray-600 mb-4">"Masstige" (prestige at mass prices) is the most dynamic space. Consumers are willing to pay for luxury serums but want affordable cleansers.</p>
                     <div class="chart-container" style="height: 300px;">
-                        <canvas id="segmentationChart"></canvas>
+                        <figure class="chart">
+                            <canvas id="segmentationChart"></canvas>
+                        </figure>
                     </div>
                     <p class="text-xs text-gray-500 mt-2 text-center"><i>Source: Internal Analysis based on Market Data</i></p>
                 </div>
@@ -319,7 +342,9 @@
                     <h3>Sales by Distribution Channel (2022 vs 2025 Est.)</h3>
                     <p class="text-gray-600 mb-4">Online's share continues to grow, but physical retail remains dominant. The winning strategy is omnichannel, using online for discovery and offline for experience.</p>
                     <div class="chart-container" style="height: 300px;">
-                        <canvas id="distributionChart"></canvas>
+                        <figure class="chart">
+                            <canvas id="distributionChart"></canvas>
+                        </figure>
                     </div>
                     <p class="text-xs text-gray-500 mt-2 text-center"><i>Source: Digital Commerce 360, Retail Analysis</i></p>
                 </div>
@@ -336,7 +361,9 @@
                     <h3>What REALLY Drives Purchase Decisions Today?</h3>
                     <p class="text-gray-600 mb-4">Proven efficacy is now the non-negotiable foundation of a successful beauty brand.</p>
                     <div class="chart-container">
-                        <canvas id="purchaseDriversChart"></canvas>
+                        <figure class="chart">
+                            <canvas id="purchaseDriversChart"></canvas>
+                        </figure>
                     </div>
                     <p class="text-xs text-gray-500 mt-2 text-center"><i>Source: 2025 Beauty Consumer Survey, McKinsey</i></p>
                 </div>
@@ -344,7 +371,9 @@
                     <h3>The Burden of Proof: Perceived Affordability</h3>
                     <p class="text-gray-600 mb-4">The more expensive the item, the higher the consumer's expectation for performance.</p>
                     <div class="chart-container">
-                        <canvas id="affordabilityChart"></canvas>
+                        <figure class="chart">
+                            <canvas id="affordabilityChart"></canvas>
+                        </figure>
                     </div>
                     <p class="text-xs text-gray-500 mt-2 text-center"><i>Source: 2025 Beauty Consumer Survey, McKinsey</i></p>
                 </div>

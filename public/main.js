@@ -55,7 +55,19 @@
     font: { weight: 'bold' },
   };
 
-  new Chart(document.getElementById('marketGrowthChart'), {
+  const charts = [];
+
+  const registerChart = (elementId, config) => {
+    const canvas = document.getElementById(elementId);
+    if (!canvas) {
+      return null;
+    }
+    const chartInstance = new Chart(canvas, config);
+    charts.push(chartInstance);
+    return chartInstance;
+  };
+
+  registerChart('marketGrowthChart', {
     type: 'bar',
     data: {
       labels: ['2022', '2023', '2024', '2025(e)', '2026(f)', '2028(f)', '2030(f)'],
@@ -120,7 +132,7 @@
     },
   });
 
-  new Chart(document.getElementById('marketValueChart'), {
+  registerChart('marketValueChart', {
     type: 'bar',
     data: {
       labels: processLabels([
@@ -158,7 +170,7 @@
     },
   });
 
-  new Chart(document.getElementById('regionalGrowthChart'), {
+  registerChart('regionalGrowthChart', {
     type: 'bar',
     data: {
       labels: processLabels([
@@ -200,7 +212,7 @@
     },
   });
 
-  new Chart(document.getElementById('marketShareChart'), {
+  registerChart('marketShareChart', {
     type: 'doughnut',
     data: {
       labels: ['Skincare', 'Makeup', 'Haircare', 'Fragrance'],
@@ -238,7 +250,7 @@
     },
   });
 
-  new Chart(document.getElementById('beyondCoreGrowthChart'), {
+  registerChart('beyondCoreGrowthChart', {
     type: 'bar',
     data: {
       labels: processLabels([
@@ -275,7 +287,7 @@
     },
   });
 
-  new Chart(document.getElementById('coreCategoryGrowthChart'), {
+  registerChart('coreCategoryGrowthChart', {
     type: 'bar',
     data: {
       labels: ['Fragrance', 'Skincare', 'Haircare', 'Makeup'],
@@ -307,7 +319,7 @@
     },
   });
 
-  new Chart(document.getElementById('segmentationChart'), {
+  registerChart('segmentationChart', {
     type: 'pie',
     data: {
       labels: ['Mass Market', 'Premium / Masstige', 'Ultra-Luxury'],
@@ -337,7 +349,7 @@
     },
   });
 
-  new Chart(document.getElementById('distributionChart'), {
+  registerChart('distributionChart', {
     type: 'bar',
     data: {
       labels: ['2022', '2025 (Est.)'],
@@ -378,7 +390,7 @@
     },
   });
 
-  new Chart(document.getElementById('purchaseDriversChart'), {
+  registerChart('purchaseDriversChart', {
     type: 'bar',
     data: {
       labels: processLabels([
@@ -427,7 +439,7 @@
     },
   });
 
-  new Chart(document.getElementById('affordabilityChart'), {
+  registerChart('affordabilityChart', {
     type: 'bar',
     data: {
       labels: ['Hair Care', 'Makeup', 'Fragrances', 'Facial Serums'],
@@ -467,4 +479,26 @@
       },
     },
   });
+
+  const refreshChartsForPrint = () => {
+    charts.forEach((chart) => chart.resize());
+  };
+
+  window.addEventListener('beforeprint', refreshChartsForPrint);
+  window.addEventListener('afterprint', refreshChartsForPrint);
+
+  const mediaQuery = window.matchMedia('print');
+  if (typeof mediaQuery.addEventListener === 'function') {
+    mediaQuery.addEventListener('change', (event) => {
+      if (event.matches) {
+        refreshChartsForPrint();
+      }
+    });
+  } else if (typeof mediaQuery.addListener === 'function') {
+    mediaQuery.addListener((event) => {
+      if (event.matches) {
+        refreshChartsForPrint();
+      }
+    });
+  }
 })();

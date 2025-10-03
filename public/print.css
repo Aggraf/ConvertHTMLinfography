@@ -83,20 +83,32 @@
     height: auto !important;
     break-inside: avoid;
     page-break-inside: avoid;
+    margin: 0 !important;
   }
 
   .chart-container {
     display: flex !important;
     flex-wrap: wrap;
-    gap: 10mm;
+    gap: 8mm;
+    justify-content: center;
+    height: auto !important;
+    min-height: 0 !important;
   }
 
-  .chart-container .chart,
-  .chart-container canvas,
-  .chart-container figure,
-  .chart-container svg {
-    flex: 1 1 45%;
-    max-width: 45%;
+  .chart-container > .chart {
+    display: flex;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .chart-container > .chart:not(:only-child) {
+    flex: 1 1 calc(50% - 8mm);
+    max-width: calc(50% - 8mm);
+  }
+
+  .chart-container canvas {
+    width: 100% !important;
+    height: auto !important;
   }
 
   footer {
