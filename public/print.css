@@ -1,0 +1,119 @@
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 18mm 15mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1f2933;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    padding: 0 !important;
+  }
+
+  .container {
+    max-width: none !important;
+    padding: 0 4mm !important;
+  }
+
+  .hero-bg,
+  .card,
+  .kpi-card,
+  .insight,
+  .section-intro {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card:hover {
+    transform: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #C08778 !important;
+    page-break-after: avoid;
+  }
+
+  section:not(:first-of-type) > h2 {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 16mm !important;
+  }
+
+  p,
+  ul,
+  ol,
+  li,
+  table,
+  .insight,
+  .section-intro {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .grid {
+    display: block !important;
+  }
+
+  .grid > * {
+    margin-bottom: 8mm !important;
+  }
+
+  .chart,
+  figure,
+  img,
+  canvas,
+  svg {
+    max-width: 100% !important;
+    height: auto !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 !important;
+  }
+
+  .chart-container {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8mm;
+    justify-content: center;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .chart-container > .chart {
+    display: flex;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .chart-container > .chart:not(:only-child) {
+    flex: 1 1 calc(50% - 8mm);
+    max-width: calc(50% - 8mm);
+  }
+
+  .chart-container canvas {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  footer {
+    break-before: page;
+    page-break-before: always;
+    padding-top: 12mm !important;
+  }
+}
